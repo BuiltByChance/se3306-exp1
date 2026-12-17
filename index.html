@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SE3306 实验一 · 文章列表渲染对比</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0 auto; max-width: 860px; padding: clamp(36px,10vh,100px) 6vw 44px; background: #f8f7f2; color: #19342f; font: 1rem/1.7 system-ui, "Microsoft YaHei", sans-serif }
+    header { padding-bottom: 24px; border-bottom: 2px solid #225b50 }
+    header b, strong { color: #246b5a; font: 700 .96rem/1.6 Consolas, monospace; letter-spacing: .08em }
+    h1 { margin: 12px 0; font: bold clamp(1.8rem,4vw,2.8rem)/1.35 "Songti SC", SimSun, serif }
+    p { margin: 0; color: #44544e }
+    a { color: #1c6052; text-underline-offset: .23em }
+    nav a { display: grid; grid-template-columns: auto 1fr auto; column-gap: 1.25rem; align-items: baseline; padding: 24px 0; border-bottom: 1px solid #cdd5cd; text-decoration: none }
+    nav b { color: #19342f; font-size: 1.28rem }
+    nav span { font-size: 1.5rem }
+    nav p { grid-column: 2; margin-top: .25rem }
+    nav a:hover b, nav a:focus-visible b { text-decoration: underline; text-underline-offset: .25em }
+    footer { margin-top: 28px }
+    @media (max-width: 550px) { nav p { grid-column: 1/-1 } nav a { column-gap: .75rem } }
+  </style>
+</head>
+<body>
+  <header>
+    <b>SE3306　/　实验一</b>
+    <h1>文章列表渲染对比</h1>
+    <p>两页展示相同的 10 篇文章。打开网页源代码，搜索“晨光穿过玻璃窗”，比较初始 HTML 中的正文。</p>
+  </header>
+  <nav aria-label="选择渲染方式">
+    <a href="./csr/"><strong>CSR</strong><b>客户端渲染</b><span aria-hidden="true">→</span><p>浏览器执行 JavaScript 后生成文章列表，刷新时更新渲染时间。</p></a>
+    <a href="./ssg/"><strong>SSG</strong><b>静态站点生成</b><span aria-hidden="true">→</span><p>构建时将文章列表写入 HTML，刷新时保留构建时间。</p></a>
+  </nav>
+  <footer><a href="https://github.com/BuiltByChance/se3306-exp1#readme">查看完整实验报告与 SSR 源码</a></footer>
+</body>
+</html>
