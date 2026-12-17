@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>SSR 与 SSG 的异常数据实测 · 实验一</title>
+<style>
+* {box-sizing:border-box}
+body {margin:auto;padding:clamp(16px,4vw,50px);max-width:1160px;background:#f8f7f2;color:#183a32;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header strong {font-size:.88rem;letter-spacing:.06em;color:#206451}
+h1 {margin:.45em 0 .32em;font:bold clamp(1.8rem,4vw,2.6rem)/1.35 SimSun,serif;text-wrap:balance}
+p,h2,h3,pre {margin:0}
+h2 {font-size:1.15rem}
+.controls {display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:1.4rem 0}
+label {font-weight:bold}
+button,select {font:inherit;border-radius:.3rem;background:#fff;border:1px solid #9bb5a9;color:inherit;padding:.42rem .8rem;cursor:pointer;max-width:100%}
+button:hover,select:hover {border-color:#205a4c;background:#eaf0ea}
+button.primary {background:#205a4c;color:#fff;border-color:#205a4c}
+button.primary:hover {background:#154437}
+:focus-visible {outline:3px solid #b77623;outline-offset:2px}
+.steps {margin-left:auto;display:flex;align-items:center;gap:.6rem}
+pre,code,#count,article span {font-family:Consolas,monospace}
+#count {color:#45635a;min-width:4.5em;text-align:center}
+.pair {display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+section {border-top:2px solid #225b50;padding-top:.65rem;min-width:0}
+pre {margin-top:.6rem;padding:.85rem 1rem;background:#eaf0ea;font-size:.94rem;white-space:pre-wrap;overflow-wrap:anywhere;max-height:18rem;overflow:auto}
+table {border-collapse:collapse;width:100%;margin:.3rem 0 .55rem;text-align:left;font-variant-numeric:tabular-nums}
+th,td {padding:.52rem .35rem;border-bottom:1px solid #c9d5ce}
+thead {font-size:.91rem;color:#485f58}
+td {font-weight:600;color:#176347}
+.failed {color:#9a3226}
+.note,footer {font-size:.9rem;color:#45635a}
+#exception {display:block;color:#93381f;background:#f7e9de;margin-top:.7rem;padding:.6rem .8rem;overflow-wrap:anywhere}
+#exception[hidden] {display:none}
+#common {margin-top:1.35rem}
+#why {margin:.32rem 0 .15rem}
+#articles {display:grid;grid-template-columns:1fr 1fr;column-gap:1.6rem}
+article {min-width:0;padding:.8rem 0;border-bottom:1px solid #c9d5ce;white-space:pre-wrap;overflow-wrap:anywhere}
+article span {color:#246b5a;font-size:.92rem;margin-right:.8rem}
+h3 {font-size:1.08rem}
+article p {color:#41544e}
+.notice {padding:.75rem 1rem;background:#eaf0ea;margin-top:.7rem;grid-column:1/-1;font-weight:bold}
+footer {margin-top:1.45rem}
+@media(max-width:760px){.pair,#articles{grid-template-columns:minmax(0,1fr)}.pair{gap:1rem}.controls{margin:1rem 0}select{flex:auto;width:60%;min-width:0}.steps{margin:0;width:100%;justify-content:space-between}button,select,th,td{font-size:.91rem}th,td{padding:.45rem .18rem}pre{font-size:.87rem;max-height:14rem}}
+</style>
+</head>
+<body>
+<header>
+<strong>SE3306　/　实验一　·　A7 与 A8</strong>
+<h1>同一条异常数据，在哪一步出错？</h1>
+<p>SSR 在请求时生成 HTML，SSG 在构建时写入文件。切换样例，对照修改前后的请求和构建结果。</p>
+</header>
+<div class="controls">
+<label for="sample">样例</label><select id="sample"></select>
+<div class="steps"><button type="button" id="prev">上一组</button><span id="count"></span><button type="button" class="primary" id="next">下一组</button></div>
+</div>
+<noscript>请启用 JavaScript 查看保存在此文件中的实测结果。</noscript>
+<main aria-live="polite">
+<div class="pair">
+<section><h2 id="inputTitle">文章数据 · JSON</h2><pre id="input" tabindex="0" aria-labelledby="inputTitle"></pre></section>
+<section>
+<h2 id="resultTitle">两种模式的实测结果</h2>
+<table aria-labelledby="resultTitle">
+<thead><tr><th scope="col">检查项</th><th scope="col">修改前</th><th scope="col">修改后</th></tr></thead>
+<tbody>
+<tr><th scope="row">SSR 请求</th><td id="ssrBefore"></td><td id="ssrAfter"></td></tr>
+<tr><th scope="row">SSG 构建</th><td id="ssgBefore"></td><td id="ssgAfter"></td></tr>
+</tbody></table>
+<p class="note">HTTP 200 表示请求成功，500 表示服务器出错。退出码 0 表示构建成功，非 0 表示构建失败。</p>
+<div id="exception" hidden><strong>修改前的异常</strong><br><code id="error"></code></div>
+</section>
+</div>
+<section id="common"><h2>修改后 · SSR 与 SSG 显示的内容</h2>
+<p id="why"></p>
+<div id="articles"></div>
+</section>
+</main>
+<footer>本页离线展示已保存的测试数据。切换样例不会请求服务器、执行构建或修改实验文件。</footer>
+<script>
+"use strict";
+const samples = [{"key":"titleNull","label":"标题为 null","input":[{"title":null,"body":"正文完整。"},{"title":"正常文章","body":"后面的文章仍然可读。"}],"ssrBefore":500,"ssgBefore":1,"ssrAfter":200,"ssgAfter":0,"error":"TypeError: Cannot read properties of null (reading 'replaceAll')","rows":[["01","无标题","正文完整。"],["02","正常文章","后面的文章仍然可读。"]],"message":"","rowsBefore":[],"messageBefore":"","tip":"标题为 null 时不能调用 replaceAll()。先判断字段类型，留下正文并为标题补上“无标题”。"},{"key":"missingBody","label":"缺少正文","input":[{"title":"保留标题"},{"title":"正常文章","body":"后面的文章仍然可读。"}],"ssrBefore":500,"ssgBefore":1,"ssrAfter":200,"ssgAfter":0,"error":"TypeError: Cannot read properties of undefined (reading 'replaceAll')","rows":[["01","保留标题","暂无正文"],["02","正常文章","后面的文章仍然可读。"]],"message":"","rowsBefore":[],"messageBefore":"","tip":"缺少 body 时，读取到的是 undefined。标题仍有内容，保留该条并补上“暂无正文”。"},{"key":"badRow","label":"中间一条为 null","input":[{"title":"第一篇","body":"内容一。"},null,{"title":"正常文章","body":"后面的文章仍然可读。"}],"ssrBefore":500,"ssgBefore":1,"ssrAfter":200,"ssgAfter":0,"error":"TypeError: Cannot read properties of null (reading 'title')","rows":[["01","第一篇","内容一。"],["02","正常文章","后面的文章仍然可读。"]],"message":"","rowsBefore":[],"messageBefore":"","tip":"访问 null.title 会抛出异常。先跳过空记录，再为两篇正常文章连续编号。"},{"key":"wrongTypes","label":"字段类型错误","input":[{"title":{},"body":42},{"title":false,"body":["正文"]},{"title":"正常文章","body":"后面的文章仍然可读。"}],"ssrBefore":500,"ssgBefore":1,"ssrAfter":200,"ssgAfter":0,"error":"TypeError: text.replaceAll is not a function","rows":[["01","正常文章","后面的文章仍然可读。"]],"message":"","rowsBefore":[],"messageBefore":"","tip":"标题和正文只接受字符串。前两条记录的两个字段都无效，因此保留最后一条正常文章。"},{"key":"blank","label":"字段全为空白","input":[{"title":"   ","body":"原有正文"},{"title":"原有标题","body":"\t\n"}],"ssrBefore":200,"ssgBefore":0,"ssrAfter":200,"ssgAfter":0,"error":"","rows":[["01","无标题","原有正文"],["02","原有标题","暂无正文"]],"message":"","rowsBefore":[["01","   ","原有正文"],["02","原有标题","\t\n"]],"messageBefore":"","tip":"空白字符串也能调用 replaceAll()。即使请求和构建都成功，页面仍可能留白。先用 trim() 判断字段是否有内容。"},{"key":"empty","label":"空数组","input":[],"ssrBefore":200,"ssgBefore":0,"ssrAfter":200,"ssgAfter":0,"error":"","rows":[],"message":"暂无文章","rowsBefore":[],"messageBefore":"","tip":"空数组表示列表里没有文章。修改前请求和构建都成功，但列表没有任何提示。修改后页面会说明当前没有文章。"},{"key":"notArray","label":"单个对象代替数组","input":{"title":"单个对象"},"ssrBefore":500,"ssgBefore":1,"ssrAfter":200,"ssgAfter":0,"error":"TypeError: posts.map is not a function","rows":[],"message":"文章列表格式错误","rowsBefore":[],"messageBefore":"","tip":"单个对象没有数组的 map() 方法。先检查顶层数据类型，再决定是否遍历。"},{"key":"nullList","label":"整个列表为 null","input":null,"ssrBefore":500,"ssgBefore":1,"ssrAfter":200,"ssgAfter":0,"error":"TypeError: Cannot read properties of null (reading 'map')","rows":[],"message":"文章列表格式错误","rowsBefore":[],"messageBefore":"","tip":"从 null 读取 map 就会失败。先判断列表是否为数组，可以在遍历前显示格式提示。"},{"key":"allBad","label":"记录全部无效","input":[null,false,123,"错误记录",[],{}],"ssrBefore":500,"ssgBefore":1,"ssrAfter":200,"ssgAfter":0,"error":"TypeError: Cannot read properties of null (reading 'title')","rows":[],"message":"暂无有效文章","rowsBefore":[],"messageBefore":"","tip":"数组里有记录，但找不到任何可显示的标题或正文。页面会提示没有有效文章。"},{"key":"mixed","label":"混合有效与无效记录","input":[null,{},17,{"title":"正常标题","body":null},["错误记录"],{"title":123,"body":"保留正文"},{"title":"正常文章","body":"后面的文章仍然可读。"}],"ssrBefore":500,"ssgBefore":1,"ssrAfter":200,"ssgAfter":0,"error":"TypeError: Cannot read properties of null (reading 'title')","rows":[["01","正常标题","暂无正文"],["02","无标题","保留正文"],["03","正常文章","后面的文章仍然可读。"]],"message":"","rowsBefore":[],"messageBefore":"","tip":"先排除无效记录，再为缺项补文字。按剩余文章的顺序编号，避免中间出现断号。"},{"key":"literal","label":"标签文字","input":[{"title":"\u003cb>测试\u003c/b>","body":"\u003cb>测试\u003c/b>"},{"title":"正常文章","body":"后面的文章仍然可读。"}],"ssrBefore":200,"ssgBefore":0,"ssrAfter":200,"ssgAfter":0,"error":"","rows":[["01","\u003cb>测试\u003c/b>","\u003cb>测试\u003c/b>"],["02","正常文章","后面的文章仍然可读。"]],"message":"","rowsBefore":[["01","\u003cb>测试\u003c/b>","\u003cb>测试\u003c/b>"],["02","正常文章","后面的文章仍然可读。"]],"messageBefore":"","tip":"校验后仍需转义。文章里的尖括号按文字显示，页面保留原来的标题与段落结构。"},{"key":"whitespace","label":"保留首尾空格","input":[{"title":"  正常标题  ","body":"  原文  "}],"ssrBefore":200,"ssgBefore":0,"ssrAfter":200,"ssgAfter":0,"error":"","rows":[["01","  正常标题  ","  原文  "]],"message":"","rowsBefore":[["01","  正常标题  ","  原文  "]],"messageBefore":"","tip":"只用 trim() 判断内容是否为空。有效字符串保留原始空格，下面的对照区保留空白以便核查。"},{"key":"missingTitle","label":"缺少标题","input":[{"body":"仅有正文"},{"title":"正常文章","body":"后面的文章仍然可读。"}],"ssrBefore":500,"ssgBefore":1,"ssrAfter":200,"ssgAfter":0,"error":"TypeError: Cannot read properties of undefined (reading 'replaceAll')","rows":[["01","无标题","仅有正文"],["02","正常文章","后面的文章仍然可读。"]],"message":"","rowsBefore":[],"messageBefore":"","tip":"缺失的标题字段读取为 undefined。保留正文，并用“无标题”补齐缺项。"},{"key":"long","label":"超长标题","input":[{"title":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","body":"长标题测试"}],"ssrBefore":200,"ssgBefore":0,"ssrAfter":200,"ssgAfter":0,"error":"","rows":[["01","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","长标题测试"]],"message":"","rowsBefore":[["01","AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","长标题测试"]],"messageBefore":"","tip":"连续字母仍是合法文字。校验不会截短标题，可查看完整文本。"},{"key":"allFieldsInvalid","label":"两项字段都无效","input":[{"title":null,"body":""},{"title":42,"body":[]},{}],"ssrBefore":500,"ssgBefore":1,"ssrAfter":200,"ssgAfter":0,"error":"TypeError: Cannot read properties of null (reading 'replaceAll')","rows":[],"message":"暂无有效文章","rowsBefore":[],"messageBefore":"","tip":"即使每条记录都是对象，两个字段仍可能同时无效。先跳过完全无效的记录，再给其余记录补缺项。"},{"key":"ordinary","label":"正常的 10 篇文章","input":[{"title":"图书馆的清晨","body":"晨光穿过玻璃窗，落在摊开的书页上。"},{"title":"雨后的操场","body":"跑道上还留着水洼，倒映着一小块蓝天。"},{"title":"午间电台","body":"午休铃响过，广播站开始播放同学们的点歌。"},{"title":"银杏大道","body":"路过的同学拾起一片金黄的叶子，把它夹进书里。"},{"title":"旧书摊","body":"一本二手诗集的扉页上，留着十年前的日期。"},{"title":"湖边的长椅","body":"风一停，水面上的教学楼就清晰起来。"},{"title":"实验楼的傍晚","body":"走廊渐渐安静下来，机房里还有清脆的键盘声。"},{"title":"球场亮灯了","body":"夜色落下时，白色的边线在灯下格外分明。"},{"title":"晚归的校车","body":"末班校车拐进站台，车窗透出暖黄色的光。"},{"title":"最后一页","body":"合上笔记本之前，我给明天留下了一个问题。"}],"ssrBefore":200,"ssgBefore":0,"ssrAfter":200,"ssgAfter":0,"error":"","rows":[["01","图书馆的清晨","晨光穿过玻璃窗，落在摊开的书页上。"],["02","雨后的操场","跑道上还留着水洼，倒映着一小块蓝天。"],["03","午间电台","午休铃响过，广播站开始播放同学们的点歌。"],["04","银杏大道","路过的同学拾起一片金黄的叶子，把它夹进书里。"],["05","旧书摊","一本二手诗集的扉页上，留着十年前的日期。"],["06","湖边的长椅","风一停，水面上的教学楼就清晰起来。"],["07","实验楼的傍晚","走廊渐渐安静下来，机房里还有清脆的键盘声。"],["08","球场亮灯了","夜色落下时，白色的边线在灯下格外分明。"],["09","晚归的校车","末班校车拐进站台，车窗透出暖黄色的光。"],["10","最后一页","合上笔记本之前，我给明天留下了一个问题。"]],"message":"","rowsBefore":[["01","图书馆的清晨","晨光穿过玻璃窗，落在摊开的书页上。"],["02","雨后的操场","跑道上还留着水洼，倒映着一小块蓝天。"],["03","午间电台","午休铃响过，广播站开始播放同学们的点歌。"],["04","银杏大道","路过的同学拾起一片金黄的叶子，把它夹进书里。"],["05","旧书摊","一本二手诗集的扉页上，留着十年前的日期。"],["06","湖边的长椅","风一停，水面上的教学楼就清晰起来。"],["07","实验楼的傍晚","走廊渐渐安静下来，机房里还有清脆的键盘声。"],["08","球场亮灯了","夜色落下时，白色的边线在灯下格外分明。"],["09","晚归的校车","末班校车拐进站台，车窗透出暖黄色的光。"],["10","最后一页","合上笔记本之前，我给明天留下了一个问题。"]],"messageBefore":"","tip":"原有文章的字段均有效。比较编号、标题和正文，核对修改后是否仍保留原来的顺序。"}];
+const byId = id => document.getElementById(id);
+const select = byId("sample");
+const count = n => String(n).padStart(2,"0");
+for(const sample of samples) select.add(new Option(sample.label,sample.key));
+function status(id,value,request) {
+  const el=byId(id);
+  el.textContent=(request?"HTTP ":"退出码 ")+value;
+  el.classList.toggle("failed",request ? value!==200 : value!==0);
+}
+function show(index){
+  const total=samples.length;
+  select.selectedIndex=(index+total)%total;
+  const sample=samples[select.selectedIndex];
+  byId("count").textContent=count(select.selectedIndex+1)+" / "+count(total);
+  byId("input").textContent=Array.isArray(sample.input)&&sample.input.length
+    ? "[\n  "+sample.input.map(item=>JSON.stringify(item)).join(",\n  ")+"\n]"
+    : JSON.stringify(sample.input);
+  byId("input").scrollTop=0;
+  status("ssrBefore",sample.ssrBefore,true);
+  status("ssrAfter",sample.ssrAfter,true);
+  status("ssgBefore",sample.ssgBefore,false);
+  status("ssgAfter",sample.ssgAfter,false);
+  byId("exception").hidden=!sample.error;
+  byId("error").textContent=sample.error;
+  byId("why").textContent=sample.tip;
+  const output=byId("articles");
+  output.replaceChildren();
+  if(sample.message){
+    const p=document.createElement("p");
+    p.className="notice";
+    p.textContent=sample.message;
+    output.append(p);
+  }
+  for(const [number,title,body] of sample.rows){
+    const article=document.createElement("article");
+    const h=document.createElement("h3");
+    const badge=document.createElement("span");
+    const p=document.createElement("p");
+    badge.textContent=number;
+    h.append(badge,title);
+    p.textContent=body;
+    article.append(h,p);
+    output.append(article);
+  }
+}
+select.addEventListener("change",()=>show(select.selectedIndex));
+byId("prev").addEventListener("click",()=>show(select.selectedIndex-1));
+byId("next").addEventListener("click",()=>show(select.selectedIndex+1));
+show(0);
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "lab1-ssr",
+  "private": true,
+  "version": "1.0.0",
+  "type": "commonjs",
+  "main": "server.js",
+  "packageManager": "pnpm@10.34.10",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "4.22.3"
+  }
+}

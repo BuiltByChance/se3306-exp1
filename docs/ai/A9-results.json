@@ -1,0 +1,926 @@
+{
+  "chrome": "159.0.8154.107",
+  "defaultFontSizePx": [
+    16,
+    32
+  ],
+  "viewportsCssPx": [
+    1280,
+    681,
+    680,
+    640,
+    390,
+    320
+  ],
+  "modes": [
+    "CSR",
+    "SSR",
+    "SSG"
+  ],
+  "variants": [
+    "normal",
+    "spacing",
+    "long"
+  ],
+  "stages": {
+    "before": {
+      "layoutChecks": 108,
+      "layoutFailures": [],
+      "CSR": {
+        "decodedBodySize": 436,
+        "AX": {
+          "图书馆的清晨": "01图书馆的清晨",
+          "2026 年计划": "012026 年计划"
+        },
+        "counts": {
+          "main": 1,
+          "banner": 1,
+          "heading": 11,
+          "article": 10
+        },
+        "articlesWithoutJS": 0,
+        "contrast": {
+          "h1": [
+            "rgb(25, 52, 47)",
+            12.44155248166116
+          ],
+          "h2": [
+            "rgb(25, 52, 47)",
+            12.44155248166116
+          ],
+          "article p": [
+            "rgb(68, 84, 78)",
+            7.461235347911024
+          ],
+          ".label": [
+            "rgb(36, 107, 90)",
+            5.886757562786647
+          ],
+          "h2 span": [
+            "rgb(36, 107, 90)",
+            5.886757562786647
+          ],
+          "time": [
+            "rgb(81, 99, 95)",
+            5.9329294457797515
+          ],
+          ".stamp": [
+            "rgb(81, 99, 95)",
+            5.9329294457797515
+          ]
+        },
+        "axe": {
+          "version": "4.11.0",
+          "pass": 6,
+          "na": 56,
+          "incomplete": [],
+          "violations": []
+        },
+        "measurements": [
+          {
+            "gapCssPx": 12,
+            "sizesCssPx": {
+              "html": 16,
+              "body": 16,
+              "h1": 48,
+              "h2": 17.92,
+              "article p": 16,
+              "h2 span": 14.4,
+              "time": 14.08
+            },
+            "layout": [
+              {
+                "width": 1280,
+                "cols": 2
+              },
+              {
+                "width": 681,
+                "cols": 2
+              },
+              {
+                "width": 680,
+                "cols": 1
+              },
+              {
+                "width": 640,
+                "cols": 1
+              },
+              {
+                "width": 390,
+                "cols": 1
+              },
+              {
+                "width": 320,
+                "cols": 1
+              }
+            ]
+          },
+          {
+            "gapCssPx": 12,
+            "sizesCssPx": {
+              "html": 32,
+              "body": 16,
+              "h1": 64,
+              "h2": 35.84,
+              "article p": 16,
+              "h2 span": 28.8,
+              "time": 28.16
+            },
+            "layout": [
+              {
+                "width": 1280,
+                "cols": 2
+              },
+              {
+                "width": 681,
+                "cols": 2
+              },
+              {
+                "width": 680,
+                "cols": 1
+              },
+              {
+                "width": 640,
+                "cols": 1
+              },
+              {
+                "width": 390,
+                "cols": 1
+              },
+              {
+                "width": 320,
+                "cols": 1
+              }
+            ]
+          }
+        ],
+        "bundleBytes": 2940
+      },
+      "SSR": {
+        "decodedBodySize": 2080,
+        "AX": {
+          "图书馆的清晨": "01图书馆的清晨",
+          "2026 年计划": "012026 年计划"
+        },
+        "counts": {
+          "main": 1,
+          "banner": 1,
+          "heading": 11,
+          "article": 10
+        },
+        "articlesWithoutJS": 10,
+        "contrast": {
+          "h1": [
+            "rgb(25, 52, 47)",
+            12.44155248166116
+          ],
+          "h2": [
+            "rgb(25, 52, 47)",
+            12.44155248166116
+          ],
+          "article p": [
+            "rgb(68, 84, 78)",
+            7.461235347911024
+          ],
+          ".label": [
+            "rgb(36, 107, 90)",
+            5.886757562786647
+          ],
+          "h2 span": [
+            "rgb(36, 107, 90)",
+            5.886757562786647
+          ],
+          "time": [
+            "rgb(81, 99, 95)",
+            5.9329294457797515
+          ],
+          ".stamp": [
+            "rgb(81, 99, 95)",
+            5.9329294457797515
+          ]
+        },
+        "axe": {
+          "version": "4.11.0",
+          "pass": 6,
+          "na": 56,
+          "incomplete": [],
+          "violations": []
+        },
+        "measurements": [
+          {
+            "gapCssPx": 12,
+            "sizesCssPx": {
+              "html": 16,
+              "body": 16,
+              "h1": 48,
+              "h2": 17.92,
+              "article p": 16,
+              "h2 span": 14.4,
+              "time": 14.08
+            },
+            "layout": [
+              {
+                "width": 1280,
+                "cols": 2
+              },
+              {
+                "width": 681,
+                "cols": 2
+              },
+              {
+                "width": 680,
+                "cols": 1
+              },
+              {
+                "width": 640,
+                "cols": 1
+              },
+              {
+                "width": 390,
+                "cols": 1
+              },
+              {
+                "width": 320,
+                "cols": 1
+              }
+            ]
+          },
+          {
+            "gapCssPx": 12,
+            "sizesCssPx": {
+              "html": 32,
+              "body": 16,
+              "h1": 64,
+              "h2": 35.84,
+              "article p": 16,
+              "h2 span": 28.8,
+              "time": 28.16
+            },
+            "layout": [
+              {
+                "width": 1280,
+                "cols": 2
+              },
+              {
+                "width": 681,
+                "cols": 2
+              },
+              {
+                "width": 680,
+                "cols": 1
+              },
+              {
+                "width": 640,
+                "cols": 1
+              },
+              {
+                "width": 390,
+                "cols": 1
+              },
+              {
+                "width": 320,
+                "cols": 1
+              }
+            ]
+          }
+        ]
+      },
+      "SSG": {
+        "decodedBodySize": 2077,
+        "AX": {
+          "图书馆的清晨": "01图书馆的清晨",
+          "2026 年计划": "012026 年计划"
+        },
+        "counts": {
+          "main": 1,
+          "banner": 1,
+          "heading": 11,
+          "article": 10
+        },
+        "articlesWithoutJS": 10,
+        "contrast": {
+          "h1": [
+            "rgb(25, 52, 47)",
+            12.44155248166116
+          ],
+          "h2": [
+            "rgb(25, 52, 47)",
+            12.44155248166116
+          ],
+          "article p": [
+            "rgb(68, 84, 78)",
+            7.461235347911024
+          ],
+          ".label": [
+            "rgb(36, 107, 90)",
+            5.886757562786647
+          ],
+          "h2 span": [
+            "rgb(36, 107, 90)",
+            5.886757562786647
+          ],
+          "time": [
+            "rgb(81, 99, 95)",
+            5.9329294457797515
+          ],
+          ".stamp": [
+            "rgb(81, 99, 95)",
+            5.9329294457797515
+          ]
+        },
+        "axe": {
+          "version": "4.11.0",
+          "pass": 6,
+          "na": 56,
+          "incomplete": [],
+          "violations": []
+        },
+        "measurements": [
+          {
+            "gapCssPx": 12,
+            "sizesCssPx": {
+              "html": 16,
+              "body": 16,
+              "h1": 48,
+              "h2": 17.92,
+              "article p": 16,
+              "h2 span": 14.4,
+              "time": 14.08
+            },
+            "layout": [
+              {
+                "width": 1280,
+                "cols": 2
+              },
+              {
+                "width": 681,
+                "cols": 2
+              },
+              {
+                "width": 680,
+                "cols": 1
+              },
+              {
+                "width": 640,
+                "cols": 1
+              },
+              {
+                "width": 390,
+                "cols": 1
+              },
+              {
+                "width": 320,
+                "cols": 1
+              }
+            ]
+          },
+          {
+            "gapCssPx": 12,
+            "sizesCssPx": {
+              "html": 32,
+              "body": 16,
+              "h1": 64,
+              "h2": 35.84,
+              "article p": 16,
+              "h2 span": 28.8,
+              "time": 28.16
+            },
+            "layout": [
+              {
+                "width": 1280,
+                "cols": 2
+              },
+              {
+                "width": 681,
+                "cols": 2
+              },
+              {
+                "width": 680,
+                "cols": 1
+              },
+              {
+                "width": 640,
+                "cols": 1
+              },
+              {
+                "width": 390,
+                "cols": 1
+              },
+              {
+                "width": 320,
+                "cols": 1
+              }
+            ]
+          }
+        ],
+        "buildUTC": "2026-12-17T10:12:28.029Z"
+      }
+    },
+    "after": {
+      "layoutChecks": 108,
+      "layoutFailures": [],
+      "CSR": {
+        "decodedBodySize": 436,
+        "AX": {
+          "图书馆的清晨": "01 图书馆的清晨",
+          "2026 年计划": "01 2026 年计划"
+        },
+        "counts": {
+          "main": 1,
+          "banner": 1,
+          "heading": 11,
+          "article": 10
+        },
+        "articlesWithoutJS": 0,
+        "contrast": {
+          "h1": [
+            "rgb(25, 52, 47)",
+            12.44155248166116
+          ],
+          "h2": [
+            "rgb(25, 52, 47)",
+            12.44155248166116
+          ],
+          "article p": [
+            "rgb(68, 84, 78)",
+            7.461235347911024
+          ],
+          ".label": [
+            "rgb(36, 107, 90)",
+            5.886757562786647
+          ],
+          "h2 span": [
+            "rgb(36, 107, 90)",
+            5.886757562786647
+          ],
+          "time": [
+            "rgb(81, 99, 95)",
+            5.9329294457797515
+          ],
+          ".stamp": [
+            "rgb(81, 99, 95)",
+            5.9329294457797515
+          ]
+        },
+        "axe": {
+          "version": "4.11.0",
+          "pass": 6,
+          "na": 56,
+          "incomplete": [],
+          "violations": []
+        },
+        "measurements": [
+          {
+            "gapCssPx": 11.8125,
+            "sizesCssPx": {
+              "html": 16,
+              "body": 16,
+              "h1": 48,
+              "h2": 17.92,
+              "article p": 16,
+              "h2 span": 14.4,
+              "time": 14.08
+            },
+            "layout": [
+              {
+                "width": 1280,
+                "cols": 2
+              },
+              {
+                "width": 681,
+                "cols": 2
+              },
+              {
+                "width": 680,
+                "cols": 1
+              },
+              {
+                "width": 640,
+                "cols": 1
+              },
+              {
+                "width": 390,
+                "cols": 1
+              },
+              {
+                "width": 320,
+                "cols": 1
+              }
+            ]
+          },
+          {
+            "gapCssPx": 23.640625,
+            "sizesCssPx": {
+              "html": 32,
+              "body": 32,
+              "h1": 64,
+              "h2": 35.84,
+              "article p": 32,
+              "h2 span": 28.8,
+              "time": 28.16
+            },
+            "layout": [
+              {
+                "width": 1280,
+                "cols": 2
+              },
+              {
+                "width": 681,
+                "cols": 2
+              },
+              {
+                "width": 680,
+                "cols": 1
+              },
+              {
+                "width": 640,
+                "cols": 1
+              },
+              {
+                "width": 390,
+                "cols": 1
+              },
+              {
+                "width": 320,
+                "cols": 1
+              }
+            ]
+          }
+        ],
+        "maxDefaultBoxChangeCssPx": 0,
+        "bundleBytes": 2944
+      },
+      "SSR": {
+        "decodedBodySize": 2090,
+        "AX": {
+          "图书馆的清晨": "01 图书馆的清晨",
+          "2026 年计划": "01 2026 年计划"
+        },
+        "counts": {
+          "main": 1,
+          "banner": 1,
+          "heading": 11,
+          "article": 10
+        },
+        "articlesWithoutJS": 10,
+        "contrast": {
+          "h1": [
+            "rgb(25, 52, 47)",
+            12.44155248166116
+          ],
+          "h2": [
+            "rgb(25, 52, 47)",
+            12.44155248166116
+          ],
+          "article p": [
+            "rgb(68, 84, 78)",
+            7.461235347911024
+          ],
+          ".label": [
+            "rgb(36, 107, 90)",
+            5.886757562786647
+          ],
+          "h2 span": [
+            "rgb(36, 107, 90)",
+            5.886757562786647
+          ],
+          "time": [
+            "rgb(81, 99, 95)",
+            5.9329294457797515
+          ],
+          ".stamp": [
+            "rgb(81, 99, 95)",
+            5.9329294457797515
+          ]
+        },
+        "axe": {
+          "version": "4.11.0",
+          "pass": 6,
+          "na": 56,
+          "incomplete": [],
+          "violations": []
+        },
+        "measurements": [
+          {
+            "gapCssPx": 11.796875,
+            "sizesCssPx": {
+              "html": 16,
+              "body": 16,
+              "h1": 48,
+              "h2": 17.92,
+              "article p": 16,
+              "h2 span": 14.4,
+              "time": 14.08
+            },
+            "layout": [
+              {
+                "width": 1280,
+                "cols": 2
+              },
+              {
+                "width": 681,
+                "cols": 2
+              },
+              {
+                "width": 680,
+                "cols": 1
+              },
+              {
+                "width": 640,
+                "cols": 1
+              },
+              {
+                "width": 390,
+                "cols": 1
+              },
+              {
+                "width": 320,
+                "cols": 1
+              }
+            ]
+          },
+          {
+            "gapCssPx": 23.625,
+            "sizesCssPx": {
+              "html": 32,
+              "body": 32,
+              "h1": 64,
+              "h2": 35.84,
+              "article p": 32,
+              "h2 span": 28.8,
+              "time": 28.16
+            },
+            "layout": [
+              {
+                "width": 1280,
+                "cols": 2
+              },
+              {
+                "width": 681,
+                "cols": 2
+              },
+              {
+                "width": 680,
+                "cols": 1
+              },
+              {
+                "width": 640,
+                "cols": 1
+              },
+              {
+                "width": 390,
+                "cols": 1
+              },
+              {
+                "width": 320,
+                "cols": 1
+              }
+            ]
+          }
+        ],
+        "maxDefaultBoxChangeCssPx": 0
+      },
+      "SSG": {
+        "decodedBodySize": 2087,
+        "AX": {
+          "图书馆的清晨": "01 图书馆的清晨",
+          "2026 年计划": "01 2026 年计划"
+        },
+        "counts": {
+          "main": 1,
+          "banner": 1,
+          "heading": 11,
+          "article": 10
+        },
+        "articlesWithoutJS": 10,
+        "contrast": {
+          "h1": [
+            "rgb(25, 52, 47)",
+            12.44155248166116
+          ],
+          "h2": [
+            "rgb(25, 52, 47)",
+            12.44155248166116
+          ],
+          "article p": [
+            "rgb(68, 84, 78)",
+            7.461235347911024
+          ],
+          ".label": [
+            "rgb(36, 107, 90)",
+            5.886757562786647
+          ],
+          "h2 span": [
+            "rgb(36, 107, 90)",
+            5.886757562786647
+          ],
+          "time": [
+            "rgb(81, 99, 95)",
+            5.9329294457797515
+          ],
+          ".stamp": [
+            "rgb(81, 99, 95)",
+            5.9329294457797515
+          ]
+        },
+        "axe": {
+          "version": "4.11.0",
+          "pass": 6,
+          "na": 56,
+          "incomplete": [],
+          "violations": []
+        },
+        "measurements": [
+          {
+            "gapCssPx": 11.796875,
+            "sizesCssPx": {
+              "html": 16,
+              "body": 16,
+              "h1": 48,
+              "h2": 17.92,
+              "article p": 16,
+              "h2 span": 14.4,
+              "time": 14.08
+            },
+            "layout": [
+              {
+                "width": 1280,
+                "cols": 2
+              },
+              {
+                "width": 681,
+                "cols": 2
+              },
+              {
+                "width": 680,
+                "cols": 1
+              },
+              {
+                "width": 640,
+                "cols": 1
+              },
+              {
+                "width": 390,
+                "cols": 1
+              },
+              {
+                "width": 320,
+                "cols": 1
+              }
+            ]
+          },
+          {
+            "gapCssPx": 23.625,
+            "sizesCssPx": {
+              "html": 32,
+              "body": 32,
+              "h1": 64,
+              "h2": 35.84,
+              "article p": 32,
+              "h2 span": 28.8,
+              "time": 28.16
+            },
+            "layout": [
+              {
+                "width": 1280,
+                "cols": 2
+              },
+              {
+                "width": 681,
+                "cols": 2
+              },
+              {
+                "width": 680,
+                "cols": 1
+              },
+              {
+                "width": 640,
+                "cols": 1
+              },
+              {
+                "width": 390,
+                "cols": 1
+              },
+              {
+                "width": 320,
+                "cols": 1
+              }
+            ]
+          }
+        ],
+        "maxDefaultBoxChangeCssPx": 0,
+        "buildUTC": "2026-12-17T10:23:41.051Z"
+      }
+    }
+  },
+  "zoom": {
+    "CSR1": {
+      "width": 1280,
+      "dpr": 1,
+      "scroll": 1280,
+      "overflow": 0,
+      "count": 10,
+      "cols": 2,
+      "body": 16
+    },
+    "SSR1": {
+      "width": 1280,
+      "dpr": 1,
+      "scroll": 1280,
+      "overflow": 0,
+      "count": 10,
+      "cols": 2,
+      "body": 16
+    },
+    "SSG1": {
+      "width": 1280,
+      "dpr": 1,
+      "scroll": 1280,
+      "overflow": 0,
+      "count": 10,
+      "cols": 2,
+      "body": 16
+    },
+    "CSR2": {
+      "width": 640,
+      "dpr": 2,
+      "scroll": 640,
+      "overflow": 0,
+      "count": 10,
+      "cols": 1,
+      "body": 32
+    },
+    "SSR2": {
+      "width": 640,
+      "dpr": 2,
+      "scroll": 640,
+      "overflow": 0,
+      "count": 10,
+      "cols": 1,
+      "body": 32
+    },
+    "SSG2": {
+      "width": 640,
+      "dpr": 2,
+      "scroll": 640,
+      "overflow": 0,
+      "count": 10,
+      "cols": 1,
+      "body": 32
+    },
+    "CSR4": {
+      "width": 320,
+      "dpr": 4,
+      "scroll": 320,
+      "overflow": 0,
+      "count": 10,
+      "cols": 1,
+      "body": 64
+    },
+    "SSR4": {
+      "width": 320,
+      "dpr": 4,
+      "scroll": 320,
+      "overflow": 0,
+      "count": 10,
+      "cols": 1,
+      "body": 64
+    },
+    "SSG4": {
+      "width": 320,
+      "dpr": 4,
+      "scroll": 320,
+      "overflow": 0,
+      "count": 10,
+      "cols": 1,
+      "body": 64
+    }
+  },
+  "regression": {
+    "passedBy": [
+      "CSR development",
+      "CSR preview",
+      "SSR",
+      "SSG"
+    ],
+    "passedCases": [
+      "titleNull",
+      "missingBody",
+      "badRow",
+      "wrongTypes",
+      "blank",
+      "empty",
+      "notArray",
+      "nullList",
+      "allBad",
+      "mixed",
+      "literal",
+      "whitespace",
+      "missingTitle",
+      "long",
+      "allFieldsInvalid",
+      "ordinary",
+      "numeric"
+    ]
+  }
+}

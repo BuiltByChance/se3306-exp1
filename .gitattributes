@@ -1,0 +1,4 @@
+# Preserve HTML byte counts and the checksums in docs/ai across checkouts.
+* text=auto eol=lf
+*.png binary
+*.jpg binary

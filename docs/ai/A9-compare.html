@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>字号与标题空格对照 · 实验一 A9</title>
+<style>
+* {box-sizing:border-box}
+body {margin:auto;max-width:1160px;padding:clamp(16px,4vw,50px);background:#f8f7f2;color:#19342f;font:1rem/1.65 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header strong {font-size:.88rem;letter-spacing:.06em;color:#206451}
+h1 {margin:.45em 0 .32em;font:bold clamp(1.8rem,4vw,2.6rem)/1.35 "Songti SC",SimSun,serif;text-wrap:balance}
+p,h2,dl,dd {margin:0}
+.controls,.controls div {display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.controls {margin:1.5rem 0;column-gap:2rem}
+.controls div:last-child {flex:1 1 26rem;min-width:0}
+label {font-weight:bold}
+button,input,select {font:inherit;color:inherit;background:white;border:1px solid #648477;border-radius:.3rem;padding:.45rem .75rem;max-width:100%}
+input {flex:1 1 11rem;min-width:0}
+button,select {cursor:pointer}
+button {background:#205a4c;color:white;border-color:#205a4c}
+button:hover {background:#154437}
+:focus-visible {outline:3px solid #a26219;outline-offset:3px}
+.pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6rem;--root:32px}
+section {display:flex;flex-direction:column;border-top:2px solid #225b50;padding-top:.65rem}
+.rule,footer {font-size:.92rem;color:#45635a}
+.rule strong {display:inline-block;color:#19342f;font-size:1.1rem;margin-right:.8rem}
+code,dd {font-family:Consolas,monospace}
+/* 只在两篇示例里用 --root 代表 1rem，保留控件原来的字号。 */
+article {padding:19px 0;flex:1;font-size:var(--root)}
+h2 {font-size:calc(1.12 * var(--root));margin-bottom:5px}
+h2 span {font:600 calc(.9 * var(--root))/1 Consolas,monospace;color:#246b5a;letter-spacing:.09em;margin-right:.45em}
+article p {color:#44544e}
+#before article {font-size:16px}
+#before h2 span {margin-right:12px}
+dl {background:#eaf0ea;padding:.7rem 1rem;display:grid;grid-template-columns:auto 1fr;gap:.2rem 1rem;align-items:baseline}
+dt {font-size:.92rem;color:#45635a}
+dd {white-space:pre-wrap;color:#155443;font-weight:bold}
+aside {margin-top:1.5rem;border-top:1px solid #bdcec4;padding-top:.85rem}
+aside p + p {margin-top:.5rem}
+footer {margin-top:1.3rem}
+a {color:#155443;text-underline-offset:.18em}
+@media(max-width:48rem){.pair{grid-template-columns:minmax(0,1fr)}.controls{margin:1rem 0}.controls div:last-child{flex-basis:100%}}
+@media(max-width:30rem){.controls div:last-child label{width:100%}input{flex-basis:8rem}dl{grid-template-columns:1fr;gap:0}dd+dt{margin-top:.45rem}}
+</style>
+</head>
+<body>
+<header>
+<strong>SE3306　/　实验一　·　A9</strong>
+<h1>编号和标题之间，真的有空格吗？</h1>
+<p>CSR 在浏览器里生成文章，SSR 在收到请求时生成，SSG 在构建时生成。三种模式共用同样的样式和编号规则。下面用第一篇文章做对照。</p>
+</header>
+<main>
+<div class="controls">
+  <div><label for="size">模拟根字号</label>
+    <select id="size"><option>16px</option><option>24px</option><option selected>32px</option></select>
+  </div>
+  <div><label for="title">样例标题</label>
+    <input id="title" value="2026 年计划" placeholder="无标题">
+    <button type="button" id="original">使用原题</button>
+    <button type="button" id="numeric">数字开头</button>
+  </div>
+</div>
+<noscript>请启用 JavaScript 运行离线演示。</noscript>
+<div class="pair">
+  <section id="before" aria-labelledby="oldLabel">
+    <p class="rule"><strong id="oldLabel">修改前</strong>正文 <code>16px</code> · 编号右边距 <code>12px</code></p>
+    <article><h2><span>01</span></h2><p>晨光穿过玻璃窗，落在摊开的书页上。</p></article>
+    <dl>
+      <dt>正文计算字号</dt><dd class="font"></dd>
+      <dt><code>h2.textContent</code></dt><dd class="text"></dd>
+    </dl>
+  </section>
+  <section id="after" aria-labelledby="newLabel">
+    <p class="rule"><strong id="newLabel">修改后</strong>正文 <code>1rem</code> · 编号右边距 <code>.45em</code></p>
+    <article><h2><span>01</span></h2><p>晨光穿过玻璃窗，落在摊开的书页上。</p></article>
+    <dl>
+      <dt>正文计算字号</dt><dd class="font"></dd>
+      <dt><code>h2.textContent</code></dt><dd class="text"></dd>
+    </dl>
+  </section>
+</div>
+<aside aria-label="观察步骤">
+  <p><strong>第一步，改变字号。</strong>从 16px 切到 32px。两边的标题和编号都按根字号缩放，分别为 1.12rem 和 .9rem。旧版正文停在 16px，新版正文跟着放大，编号右边距也随编号字号变化。</p>
+  <p><strong>第二步，读标题文本。</strong>选择“数字开头”，看引号里的 <code>01</code> 和 <code>2026</code>。右边距只改变布局。新版在编号后写入一个半角空格，把两组数字分开。试试清空标题，或输入带首尾空格的文字。</p>
+</aside>
+</main>
+<footer>本页为离线教学模拟，只调整示例区的字号。读数来自本页的 DOM 和计算样式，不能替代无障碍树检查或读屏测试。<a href="A9-accessibility.md">查看 A9 实验记录</a></footer>
+<script>
+"use strict"
+const size = document.getElementById("size")
+const title = document.getElementById("title")
+const panels = document.querySelectorAll(".pair section")
+
+function updateSize() {
+  document.querySelector(".pair").style.setProperty("--root", size.value)
+  for (const panel of panels) {
+    const body = panel.querySelector("article p")
+    panel.querySelector(".font").textContent = getComputedStyle(body).fontSize
+  }
+}
+function updateTitle() {
+  const value = title.value.trim() ? title.value : "无标题"
+  for (const panel of panels) {
+    const heading = panel.querySelector("h2")
+    const number = heading.querySelector("span")
+    heading.textContent = panel.id === "after" ? " " + value : value
+    heading.prepend(number)
+    panel.querySelector(".text").textContent = "“" + heading.textContent + "”"
+  }
+}
+size.addEventListener("change", updateSize)
+title.addEventListener("input", updateTitle)
+document.getElementById("original").onclick = () => { title.value = "图书馆的清晨"; updateTitle() }
+document.getElementById("numeric").onclick = () => { title.value = title.defaultValue; updateTitle() }
+updateSize()
+updateTitle()
+</script>
+</body>
+</html>

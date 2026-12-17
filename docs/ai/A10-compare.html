@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>SSR 重复工作对照 · 实验一 A10</title>
+<style>
+* {box-sizing:border-box}
+body {margin:auto;max-width:980px;padding:clamp(16px,4vw,48px);background:#f8f7f2;color:#19342f;font:1rem/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header strong {font-size:.88rem;letter-spacing:.06em;color:#206451}
+h1 {margin:.45em 0 .32em;font:bold clamp(1.8rem,4vw,2.6rem)/1.35 "Songti SC",SimSun,serif;text-wrap:balance}
+p {margin:0}
+fieldset {min-width:0;margin:1.35rem 0 1rem;padding:0;border:0}
+legend {font-weight:bold;padding:0;margin-bottom:.45rem}
+.options {display:flex;gap:.55rem}
+label {position:relative;flex:1;max-width:6rem;cursor:pointer}
+input {position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+label span {display:block;text-align:center;border:1px solid #648477;background:white;border-radius:.3rem;padding:.5rem 0;font-weight:bold}
+label:hover span {background:#eaf0ea}
+input:checked + span {background:#205a4c;color:white;border-color:#205a4c;box-shadow:inset 0 -4px #123b31}
+input:focus-visible + span,a:focus-visible {outline:3px solid #a26219;outline-offset:3px}
+@media(forced-colors:active){input:checked + span{border:3px double Highlight;text-decoration:underline}}
+table {border-collapse:collapse;width:100%;table-layout:fixed;border-top:2px solid #225b50;text-align:left}
+caption,footer {font-size:.92rem;color:#45635a;text-align:left}
+caption {padding-bottom:.5rem}
+th,td {padding:.48rem 0;border-bottom:1px solid #c9d6ce}
+tr > :first-child {width:28%;padding-right:.5rem}
+tr > :nth-child(2) {padding-right:clamp(12px,4vw,40px)}
+tr > :last-child {color:#155443}
+tbody th {font-weight:500}
+td {font:bold 1.2rem/1.4 Consolas,monospace}
+td::after {content:"";display:block;height:6px;margin-top:.2rem;background:linear-gradient(to right,var(--bar) var(--value),#dfe6df var(--value))}
+td:nth-child(2) {--bar:#806242}
+td:last-child {--bar:#23765d}
+#observation {background:#eaf0ea;padding:.85rem 1rem;margin:1rem 0}
+footer {margin-top:1.3rem;border-top:1px solid #bdcec4;padding-top:.8rem}
+a {color:#155443;text-underline-offset:.18em;display:inline-block;margin-right:1rem}
+</style>
+</head>
+<body>
+<header>
+<strong>SE3306　/　实验一　·　A10　/　SSR</strong>
+<h1>同样的 10 篇文章，要校验几遍？</h1>
+<p>优化前，服务器每次收到首页请求都重新校验和转义。优化后，服务器在启动时处理一次，后续请求直接复用这 10 篇固定文章的处理结果。</p>
+</header>
+<main>
+<fieldset id="requests">
+  <legend>累计首页请求次数</legend>
+  <div class="options">
+    <label><input type="radio" name="requests" value="0"><span>0</span></label>
+    <label><input type="radio" name="requests" value="1"><span>1</span></label>
+    <label><input type="radio" name="requests" value="2"><span>2</span></label>
+    <label><input type="radio" name="requests" value="10"><span>10</span></label>
+    <label><input type="radio" name="requests" value="100" checked><span>100</span></label>
+  </div>
+</fieldset>
+<noscript>请启用 JavaScript 查看离线采样记录。</noscript>
+<table>
+  <caption>从服务器启动起累计计数，单位为次。每行单独定标，条长只在同行内比较。</caption>
+  <thead><tr><th scope="col">操作</th><th scope="col">优化前</th><th scope="col">优化后</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">校验文章</th><td></td><td></td></tr>
+    <tr><th scope="row">校验字段</th><td></td><td></td></tr>
+    <tr><th scope="row">转义文本</th><td></td><td></td></tr>
+    <tr><th scope="row">拼接列表</th><td></td><td></td></tr>
+    <tr><th scope="row">取时间</th><td></td><td></td></tr>
+  </tbody>
+</table>
+<p id="observation" role="status" aria-atomic="true"></p>
+<p><strong>怎样读这组数？</strong> 每篇文章有标题和正文两个字段。选 0 次看启动时做了多少工作，选 1 次看首次响应，再选 100 次看哪些工作仍随请求增加。这里只记录调用次数，无法据此推算页面加速了多少。</p>
+</main>
+<footer>
+<p>本页离线查看两版 SSR 各 100 次真实首页请求的采样记录。切换次数不会发送请求。</p>
+<a href="A10-performance.md">查看 A10 实验记录</a><a href="A10-results.json">查看原始数据</a>
+</footer>
+<script>
+"use strict"
+// 逐行记录 normalizePost、readText、escapeHtmlText、renderArticleList、timestamps 的前后计数。
+const samples = {
+  0:   [[0,10],    [0,20],    [0,20],    [0,0],     [0,0]],
+  1:   [[10,10],   [20,20],   [20,20],   [1,1],     [1,1]],
+  2:   [[20,10],   [40,20],   [40,20],   [2,2],     [2,2]],
+  10:  [[100,10],  [200,20],  [200,20],  [10,10],   [10,10]],
+  100: [[1000,10], [2000,20], [2000,20], [100,100], [100,100]]
+}
+const requests = document.getElementById("requests")
+const rows = document.querySelectorAll("tbody tr")
+function update() {
+  const n = Number(requests.querySelector(":checked").value)
+  samples[n].forEach((pair, i) => {
+    const max = Math.max(1, ...pair)
+    pair.forEach((count, j) => {
+      const cell = rows[i].cells[j + 1]
+      cell.textContent = count
+      cell.style.setProperty("--value", 100 * count / max + "%")
+    })
+  })
+  const [before, after] = samples[n][0]
+  document.getElementById("observation").textContent =
+    n === 0 ? "0 次请求。新版已在启动时校验 10 篇文章、转义 20 个字段。两版都还没有拼接列表或取时间。" :
+    n === 1 ? "1 次请求。两版累计次数相同。新版把校验和转义提前到了启动时，第一次请求结束时还没有节省调用。" :
+    n + " 次请求。文章校验、字段校验和文本转义的调用次数各减少了 " +
+    Math.round(100 * (before - after) / before) + "%。两版仍各拼接列表 " + n + " 次、取时间 " + n + " 次。"
+}
+requests.addEventListener("change", update)
+update()
+</script>
+</body>
+</html>

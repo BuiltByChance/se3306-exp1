@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪一步改变了静态文件？ · SSG 实测</title>
+<style>
+* {box-sizing:border-box}
+body{margin:0 auto;padding:clamp(1rem,4vw,3.5rem);max-width:1160px;background:#f8f7f2;color:#19342f;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+header strong{color:#246b5a;letter-spacing:.065em}
+h1{font:bold clamp(1.75rem,4vw,2.7rem)/1.25 SimSun,serif;margin:.55em 0}
+fieldset{margin:1.6em 0 0;padding:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+legend{padding:0;margin-bottom:.45em;color:#345e54}
+label{padding:.66rem .2rem;text-align:center;border:1px solid #98ada6;cursor:pointer;font-weight:600}
+label:hover{background:#e5eee8}
+input{position:absolute;width:1px;height:1px;opacity:0}
+input:checked+label{background:#205b4e;border-color:#205b4e;color:white}
+input:focus-visible+label{outline:3px solid #c17d21;outline-offset:1px}
+section{display:none;grid-column:1/-1;padding-top:1rem}
+#s0:checked~#r0,#s1:checked~#r1,#s2:checked~#r2,#s3:checked~#r3{display:block}
+h2{font-size:1.16rem;margin:.5rem 0}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:1em;padding:1rem 0;border-block:1px solid #bccbc4}
+dt{font-size:.88rem;color:#416158}
+dd{margin:0;font-weight:700;font-size:1.15rem}
+code,dd,pre{font-family:Consolas,monospace}
+.pair{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:1rem}
+.pair>div{min-width:0}
+img{width:100%;display:block;border:1px solid #bccbc4}
+pre{font-size:.94rem;white-space:pre-wrap;overflow-wrap:anywhere;background:#eaf0ea;padding:1rem;margin:0}
+footer{margin-top:1.7rem;border-top:1px solid #bccbc4;padding-top:.8em;color:#48645c;font-size:.9rem}
+@media(max-width:770px){fieldset,dl{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{grid-template-columns:1fr}dd{font-size:.97rem}label{font-size:.92rem}}
+</style>
+</head>
+<body>
+<header>
+<strong>SE3306　/　实验一　·　SSG　/　A5</strong>
+<h1>哪一步改变了静态文件？</h1>
+<p>在实验副本里，首篇标题和正文都写成了 <code>&lt;b&gt;测试&lt;/b&gt;</code>。依次选择四个步骤，比较构建时间、文件内容和页面显示。</p>
+</header>
+<fieldset>
+<legend>查看每一步的实测结果</legend>
+<input type="radio" name="step" id="s0" aria-controls="r0" checked><label for="s0">01　初稿构建</label>
+<input type="radio" name="step" id="s1" aria-controls="r1"><label for="s1">02　只改脚本并刷新</label>
+<input type="radio" name="step" id="s2" aria-controls="r2"><label for="s2">03　重新构建并刷新</label>
+<input type="radio" name="step" id="s3" aria-controls="r3"><label for="s3">04　再次普通刷新</label>
+<section id="r0" aria-labelledby="s0">
+<h2>初稿构建</h2>
+<p>初稿把两处输入直接拼进 HTML。浏览器把它们分别解析成了加粗元素。</p>
+<dl>
+<div><dt>构建时间（UTC）</dt><dd>09:47:11.879Z</dd></div>
+<div><dt>HTML 文件大小</dt><dd>2034 B</dd></div>
+<div><dt>SHA-256 前 12 位</dt><dd>7f947cb97a99</dd></div>
+<div><dt>首篇中的 b 元素</dt><dd>2 个</dd></div>
+</dl>
+<div class="pair">
+<div><h2>静态文件中的首篇文章</h2><pre><code>&lt;article&gt;
+  &lt;h2&gt;&lt;span&gt;01&lt;/span&gt;&lt;b&gt;测试&lt;/b&gt;&lt;/h2&gt;
+  &lt;p&gt;&lt;b&gt;测试&lt;/b&gt;&lt;/p&gt;
+&lt;/article&gt;</code></pre></div>
+<div><h2>浏览器显示</h2><img src="A5-no-build.png" alt="初稿仅显示加粗的测试二字"></div>
+</div>
+</section>
+<section id="r1" aria-labelledby="s1">
+<h2>只改脚本并刷新</h2>
+<p>脚本已有转义函数，但构建时间与文件校验值都和上一步相同。刷新取回了原有静态文件。</p>
+<dl>
+<div><dt>构建时间（UTC）</dt><dd>09:47:11.879Z</dd></div>
+<div><dt>HTML 文件大小</dt><dd>2034 B</dd></div>
+<div><dt>SHA-256 前 12 位</dt><dd>7f947cb97a99</dd></div>
+<div><dt>首篇中的 b 元素</dt><dd>2 个</dd></div>
+</dl>
+<div class="pair">
+<div><h2>静态文件中的首篇文章</h2><pre><code>&lt;article&gt;
+  &lt;h2&gt;&lt;span&gt;01&lt;/span&gt;&lt;b&gt;测试&lt;/b&gt;&lt;/h2&gt;
+  &lt;p&gt;&lt;b&gt;测试&lt;/b&gt;&lt;/p&gt;
+&lt;/article&gt;</code></pre></div>
+<div><h2>浏览器显示</h2><img src="A5-no-build.png" alt="初稿仅显示加粗的测试二字"></div>
+</div>
+</section>
+<section id="r2" aria-labelledby="s2">
+<h2>重新构建并刷新</h2>
+<p>Node 重新执行拼接和写文件操作。模板标签仍然有效，标题和正文里的尖括号都按原文显示。</p>
+<dl>
+<div><dt>构建时间（UTC）</dt><dd>09:48:28.208Z</dd></div>
+<div><dt>HTML 文件大小</dt><dd>2058 B</dd></div>
+<div><dt>SHA-256 前 12 位</dt><dd>57055002f88b</dd></div>
+<div><dt>首篇中的 b 元素</dt><dd>0 个</dd></div>
+</dl>
+<div class="pair">
+<div><h2>静态文件中的首篇文章</h2><pre><code>&lt;article&gt;
+  &lt;h2&gt;&lt;span&gt;01&lt;/span&gt;&amp;lt;b&amp;gt;测试&amp;lt;/b&amp;gt;&lt;/h2&gt;
+  &lt;p&gt;&amp;lt;b&amp;gt;测试&amp;lt;/b&amp;gt;&lt;/p&gt;
+&lt;/article&gt;</code></pre></div>
+<div><h2>浏览器显示</h2><img src="A5-rebuilt.png" alt="重新构建后两处均显示完整标签文字"></div>
+</div>
+</section>
+<section id="r3" aria-labelledby="s3">
+<h2>再次普通刷新</h2>
+<p>再刷新一次，构建时间和文件校验值仍与上一步相同。静态服务器继续返回新文件。</p>
+<dl>
+<div><dt>构建时间（UTC）</dt><dd>09:48:28.208Z</dd></div>
+<div><dt>HTML 文件大小</dt><dd>2058 B</dd></div>
+<div><dt>SHA-256 前 12 位</dt><dd>57055002f88b</dd></div>
+<div><dt>首篇中的 b 元素</dt><dd>0 个</dd></div>
+</dl>
+<div class="pair">
+<div><h2>静态文件中的首篇文章</h2><pre><code>&lt;article&gt;
+  &lt;h2&gt;&lt;span&gt;01&lt;/span&gt;&amp;lt;b&amp;gt;测试&amp;lt;/b&amp;gt;&lt;/h2&gt;
+  &lt;p&gt;&amp;lt;b&amp;gt;测试&amp;lt;/b&amp;gt;&lt;/p&gt;
+&lt;/article&gt;</code></pre></div>
+<div><h2>浏览器显示</h2><img src="A5-rebuilt.png" alt="重新构建后两处均显示完整标签文字"></div>
+</div>
+</section>
+</fieldset>
+<footer>2026-12-17 的离线实验记录。切换步骤只查看已保存的数据，不会运行构建脚本。相同构建结果共用截图，文件片段已整理缩进。正式项目保留原有的 10 篇文章。</footer>
+</body>
+</html>

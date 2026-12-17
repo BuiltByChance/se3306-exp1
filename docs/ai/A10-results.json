@@ -1,0 +1,712 @@
+{
+  "date": "2026-12-17",
+  "environment": {
+    "node": "v26.15.0",
+    "playwright": "1.62.1",
+    "chrome": "159.0.8154.107",
+    "staticServer": "serve 14.2.8"
+  },
+  "csr": {
+    "method": {
+      "browser": "Independent Chrome headless, Playwright, fresh context per navigation",
+      "dev": "Intercept /src/main.js only in the test context. Count calls to named functions and the filter callback. Preserve the original posts and DOM calls.",
+      "preview": "Load original production bytes without routing or rewriting. Record DOM APIs only.",
+      "all": "Before page scripts, observe changes inside #app and hook common native DOM methods/setters, grouping by receiver.isConnected before writes. Compare rendered headings and paragraphs with a6-after.json ordinary fixture. Check original node identities.",
+      "afterLoad": "Wait for two requestAnimationFrame callbacks and another 1,500 ms with no interaction.",
+      "scope": "Counts, not timing or paint events. MutationObserver covers childList, attributes and characterData within #app. API hooks exclude parser insertions and browser internals. No extrapolation to other datasets or later HMR."
+    },
+    "node": "v26.15.0",
+    "playwright": "1.62.1",
+    "runs": [
+      {
+        "trial": 1,
+        "port": 5173,
+        "status": 200,
+        "matchesLocal": true,
+        "stableMs": 1533,
+        "devCalls": {
+          "readText": 20,
+          "normalizePost": 10,
+          "createArticle": 10,
+          "createArticleList": 1,
+          "filterCandidate": 10
+        },
+        "mainCreated": 1,
+        "articleCreated": 10,
+        "mainAppendDisconnected": 10,
+        "connected": [
+          {
+            "target": "div#app",
+            "op": "replaceChildren()",
+            "args": [
+              "header",
+              "main"
+            ],
+            "phase": "before-mount",
+            "mainDisconnectedBeforeMount": true,
+            "articlesBeforeMount": 10,
+            "allArgumentsDetached": true
+          }
+        ],
+        "mutations": [
+          {
+            "type": "childList",
+            "target": "div#app",
+            "added": [
+              "header",
+              "main"
+            ],
+            "removed": [],
+            "postLoad": false
+          }
+        ],
+        "appChildListChanges": 1,
+        "postLoadAppMutations": 0,
+        "appWritesAfterMount": 0,
+        "articlesAssembledOffDocument": 10,
+        "assembledOrderAndIdentityPreserved": true,
+        "articleCount": 10,
+        "orderAndBodyCorrect": true
+      },
+      {
+        "trial": 1,
+        "port": 4173,
+        "status": 200,
+        "matchesLocal": true,
+        "stableMs": 1532,
+        "devCalls": null,
+        "mainCreated": 1,
+        "articleCreated": 10,
+        "mainAppendDisconnected": 10,
+        "connected": [
+          {
+            "target": "div#app",
+            "op": "replaceChildren()",
+            "args": [
+              "header",
+              "main"
+            ],
+            "phase": "before-mount",
+            "mainDisconnectedBeforeMount": true,
+            "articlesBeforeMount": 10,
+            "allArgumentsDetached": true
+          }
+        ],
+        "mutations": [
+          {
+            "type": "childList",
+            "target": "div#app",
+            "added": [
+              "header",
+              "main"
+            ],
+            "removed": [],
+            "postLoad": false
+          }
+        ],
+        "appChildListChanges": 1,
+        "postLoadAppMutations": 0,
+        "appWritesAfterMount": 0,
+        "articlesAssembledOffDocument": 10,
+        "assembledOrderAndIdentityPreserved": true,
+        "articleCount": 10,
+        "orderAndBodyCorrect": true
+      },
+      {
+        "trial": 2,
+        "port": 5173,
+        "status": 200,
+        "matchesLocal": true,
+        "stableMs": 1522,
+        "devCalls": {
+          "readText": 20,
+          "normalizePost": 10,
+          "createArticle": 10,
+          "createArticleList": 1,
+          "filterCandidate": 10
+        },
+        "mainCreated": 1,
+        "articleCreated": 10,
+        "mainAppendDisconnected": 10,
+        "connected": [
+          {
+            "target": "div#app",
+            "op": "replaceChildren()",
+            "args": [
+              "header",
+              "main"
+            ],
+            "phase": "before-mount",
+            "mainDisconnectedBeforeMount": true,
+            "articlesBeforeMount": 10,
+            "allArgumentsDetached": true
+          }
+        ],
+        "mutations": [
+          {
+            "type": "childList",
+            "target": "div#app",
+            "added": [
+              "header",
+              "main"
+            ],
+            "removed": [],
+            "postLoad": false
+          }
+        ],
+        "appChildListChanges": 1,
+        "postLoadAppMutations": 0,
+        "appWritesAfterMount": 0,
+        "articlesAssembledOffDocument": 10,
+        "assembledOrderAndIdentityPreserved": true,
+        "articleCount": 10,
+        "orderAndBodyCorrect": true
+      },
+      {
+        "trial": 2,
+        "port": 4173,
+        "status": 200,
+        "matchesLocal": true,
+        "stableMs": 1519,
+        "devCalls": null,
+        "mainCreated": 1,
+        "articleCreated": 10,
+        "mainAppendDisconnected": 10,
+        "connected": [
+          {
+            "target": "div#app",
+            "op": "replaceChildren()",
+            "args": [
+              "header",
+              "main"
+            ],
+            "phase": "before-mount",
+            "mainDisconnectedBeforeMount": true,
+            "articlesBeforeMount": 10,
+            "allArgumentsDetached": true
+          }
+        ],
+        "mutations": [
+          {
+            "type": "childList",
+            "target": "div#app",
+            "added": [
+              "header",
+              "main"
+            ],
+            "removed": [],
+            "postLoad": false
+          }
+        ],
+        "appChildListChanges": 1,
+        "postLoadAppMutations": 0,
+        "appWritesAfterMount": 0,
+        "articlesAssembledOffDocument": 10,
+        "assembledOrderAndIdentityPreserved": true,
+        "articleCount": 10,
+        "orderAndBodyCorrect": true
+      },
+      {
+        "trial": 3,
+        "port": 5173,
+        "status": 200,
+        "matchesLocal": true,
+        "stableMs": 1513,
+        "devCalls": {
+          "readText": 20,
+          "normalizePost": 10,
+          "createArticle": 10,
+          "createArticleList": 1,
+          "filterCandidate": 10
+        },
+        "mainCreated": 1,
+        "articleCreated": 10,
+        "mainAppendDisconnected": 10,
+        "connected": [
+          {
+            "target": "div#app",
+            "op": "replaceChildren()",
+            "args": [
+              "header",
+              "main"
+            ],
+            "phase": "before-mount",
+            "mainDisconnectedBeforeMount": true,
+            "articlesBeforeMount": 10,
+            "allArgumentsDetached": true
+          }
+        ],
+        "mutations": [
+          {
+            "type": "childList",
+            "target": "div#app",
+            "added": [
+              "header",
+              "main"
+            ],
+            "removed": [],
+            "postLoad": false
+          }
+        ],
+        "appChildListChanges": 1,
+        "postLoadAppMutations": 0,
+        "appWritesAfterMount": 0,
+        "articlesAssembledOffDocument": 10,
+        "assembledOrderAndIdentityPreserved": true,
+        "articleCount": 10,
+        "orderAndBodyCorrect": true
+      },
+      {
+        "trial": 3,
+        "port": 4173,
+        "status": 200,
+        "matchesLocal": true,
+        "stableMs": 1519,
+        "devCalls": null,
+        "mainCreated": 1,
+        "articleCreated": 10,
+        "mainAppendDisconnected": 10,
+        "connected": [
+          {
+            "target": "div#app",
+            "op": "replaceChildren()",
+            "args": [
+              "header",
+              "main"
+            ],
+            "phase": "before-mount",
+            "mainDisconnectedBeforeMount": true,
+            "articlesBeforeMount": 10,
+            "allArgumentsDetached": true
+          }
+        ],
+        "mutations": [
+          {
+            "type": "childList",
+            "target": "div#app",
+            "added": [
+              "header",
+              "main"
+            ],
+            "removed": [],
+            "postLoad": false
+          }
+        ],
+        "appChildListChanges": 1,
+        "postLoadAppMutations": 0,
+        "appWritesAfterMount": 0,
+        "articlesAssembledOffDocument": 10,
+        "assembledOrderAndIdentityPreserved": true,
+        "articleCount": 10,
+        "orderAndBodyCorrect": true
+      }
+    ],
+    "chrome": "159.0.8154.107",
+    "checksPassed": true
+  },
+  "ssr": {
+    "before": {
+      "stage": "before",
+      "node": "v26.15.0",
+      "samples": {
+        "0": {
+          "normalizePost": 0,
+          "readText": 0,
+          "escapeHtmlText": 0,
+          "renderArticleList": 0,
+          "requests": 0,
+          "timestamps": 0,
+          "sent": 0
+        },
+        "1": {
+          "normalizePost": 10,
+          "readText": 20,
+          "escapeHtmlText": 20,
+          "renderArticleList": 1,
+          "requests": 1,
+          "timestamps": 1,
+          "sent": 1
+        },
+        "2": {
+          "normalizePost": 20,
+          "readText": 40,
+          "escapeHtmlText": 40,
+          "renderArticleList": 2,
+          "requests": 2,
+          "timestamps": 2,
+          "sent": 2
+        },
+        "10": {
+          "normalizePost": 100,
+          "readText": 200,
+          "escapeHtmlText": 200,
+          "renderArticleList": 10,
+          "requests": 10,
+          "timestamps": 10,
+          "sent": 10
+        },
+        "100": {
+          "normalizePost": 1000,
+          "readText": 2000,
+          "escapeHtmlText": 2000,
+          "renderArticleList": 100,
+          "requests": 100,
+          "timestamps": 100,
+          "sent": 100
+        }
+      },
+      "responses": {
+        "allStatus200": true,
+        "bytesEach": 2090,
+        "allMatchA9AfterNormalizingTime": true,
+        "noStore": true,
+        "articlesEach": 10,
+        "first": "2026-12-17T10:32:54.995Z",
+        "last": "2026-12-17T10:32:55.065Z",
+        "styleRequestNoAdditionalWork": true
+      },
+      "sha256": "82c3368ebb24e74f4f9a93118ca02283efd673b520661869f7933ac818b94668"
+    },
+    "after": {
+      "stage": "after",
+      "node": "v26.15.0",
+      "samples": {
+        "0": {
+          "normalizePost": 10,
+          "readText": 20,
+          "escapeHtmlText": 20,
+          "renderArticleList": 0,
+          "requests": 0,
+          "timestamps": 0,
+          "sent": 0
+        },
+        "1": {
+          "normalizePost": 10,
+          "readText": 20,
+          "escapeHtmlText": 20,
+          "renderArticleList": 1,
+          "requests": 1,
+          "timestamps": 1,
+          "sent": 1
+        },
+        "2": {
+          "normalizePost": 10,
+          "readText": 20,
+          "escapeHtmlText": 20,
+          "renderArticleList": 2,
+          "requests": 2,
+          "timestamps": 2,
+          "sent": 2
+        },
+        "10": {
+          "normalizePost": 10,
+          "readText": 20,
+          "escapeHtmlText": 20,
+          "renderArticleList": 10,
+          "requests": 10,
+          "timestamps": 10,
+          "sent": 10
+        },
+        "100": {
+          "normalizePost": 10,
+          "readText": 20,
+          "escapeHtmlText": 20,
+          "renderArticleList": 100,
+          "requests": 100,
+          "timestamps": 100,
+          "sent": 100
+        }
+      },
+      "responses": {
+        "allStatus200": true,
+        "bytesEach": 2090,
+        "allMatchA9AfterNormalizingTime": true,
+        "noStore": true,
+        "articlesEach": 10,
+        "first": "2026-12-17T10:34:14.692Z",
+        "last": "2026-12-17T10:34:14.771Z",
+        "styleRequestNoAdditionalWork": true
+      },
+      "sha256": "69938d4dd2e5fbba262a3afc5fac76c0a612bb4500025cdf08778061bb129c34"
+    },
+    "microbenchmark": {
+      "node": "v26.15.0",
+      "measured": "List HTML only, after module initialization, 10 posts. Timed with process.hrtime.bigint(), no counters or HTTP. First pair before/after, each later pair alternates order.",
+      "warmupCallsEach": 5000,
+      "batchesEach": 12,
+      "callsPerBatch": 10000,
+      "outputIdentical": true,
+      "durationsMs": {
+        "before": [
+          46.7171,
+          49.1789,
+          47.9929,
+          45.1999,
+          42.8096,
+          49.8517,
+          46.8968,
+          43.4282,
+          42.2932,
+          42.0611,
+          45.7706,
+          45.0834
+        ],
+        "after": [
+          11.6697,
+          12.0004,
+          12.0796,
+          11.3337,
+          10.3425,
+          10.2912,
+          10.616,
+          10.7532,
+          10.6267,
+          11.7749,
+          10.2778,
+          10.0415
+        ]
+      },
+      "summary": {
+        "before": {
+          "minMs": 42.0611,
+          "medianMs": 45.48525,
+          "maxMs": 49.8517
+        },
+        "after": {
+          "minMs": 10.0415,
+          "medianMs": 10.68995,
+          "maxMs": 12.0796
+        }
+      }
+    },
+    "extraFixture": {
+      "concurrentRequestsPerVersion": 12,
+      "fixture": [
+        null,
+        {
+          "title": "2026 <b>测试</b> & \"标题\"",
+          "body": "&lt; & > ' 原文"
+        },
+        {
+          "body": "缺标题"
+        }
+      ],
+      "status": 200,
+      "normalizedResponsesIdentical": true,
+      "articlesMarkup": "<article>\n        <h2><span>01</span> 2026 &lt;b&gt;测试&lt;/b&gt; &amp; &quot;标题&quot;</h2>\n        <p>&amp;lt; &amp; &gt; &#39; 原文</p>\n      </article>\n      <article>\n        <h2><span>02</span> 无标题</h2>\n        <p>缺标题</p>\n      </article>"
+    }
+  },
+  "ssg": {
+    "official": {
+      "bytes": 2087,
+      "stamp": "2026-12-17T10:23:41.051Z",
+      "sha256": "7ada6fe0913d32652c7b89e6bd2855d41a38dcc23d49443b0a5e572d056b18ca"
+    },
+    "build1": {
+      "counts": {
+        "build": 1,
+        "renderArticleList": 1,
+        "normalizePost": 10,
+        "escapeHtmlText": 20,
+        "generateStamp": 1,
+        "writeFileSync": 1,
+        "copyFileSync": 1
+      },
+      "stamp": "2026-12-17T10:32:56.538Z",
+      "articles": 10,
+      "bytes": 2087,
+      "sha256": "3da9acfb9da2f4d80948390c4c51480093f167ec0e1d054fb3727b179dc9db47",
+      "normalizedSha256": "d9367c2949a5b22e45172672be055ac549fd75a3644db9ac468fa81ca89ac65c",
+      "cssSha256": "a9cf3854894910cfdcb93dcb6a340cade8a46da037b0c00bbfb505791ea38308",
+      "htmlMtimeNs": "1797503576543408300",
+      "cssMtimeNs": "1797503009752612000",
+      "normalizedMatchesOfficial": true,
+      "cssMatchesOfficial": true
+    },
+    "requests": {
+      "method": "GET /",
+      "serialRequests": 100,
+      "status200": 100,
+      "byteIdenticalToDist": 100,
+      "sha256": [
+        "3da9acfb9da2f4d80948390c4c51480093f167ec0e1d054fb3727b179dc9db47"
+      ],
+      "stamps": [
+        "2026-12-17T10:32:56.538Z"
+      ],
+      "contentsAndMtimesUnchanged": true,
+      "counts": {
+        "build": 0,
+        "renderArticleList": 0,
+        "normalizePost": 0,
+        "escapeHtmlText": 0,
+        "generateStamp": 0,
+        "writeFileSync": 0,
+        "copyFileSync": 0
+      }
+    },
+    "build2": {
+      "counts": {
+        "build": 1,
+        "renderArticleList": 1,
+        "normalizePost": 10,
+        "escapeHtmlText": 20,
+        "generateStamp": 1,
+        "writeFileSync": 1,
+        "copyFileSync": 1
+      },
+      "stamp": "2026-12-17T10:32:56.929Z",
+      "articles": 10,
+      "bytes": 2087,
+      "sha256": "243505dfb237b06eb2c6ea1b201e655f20587131da89eabe3d9a0fb604c45b8d",
+      "normalizedSha256": "d9367c2949a5b22e45172672be055ac549fd75a3644db9ac468fa81ca89ac65c",
+      "cssSha256": "a9cf3854894910cfdcb93dcb6a340cade8a46da037b0c00bbfb505791ea38308",
+      "htmlMtimeNs": "1797503576934804200",
+      "cssMtimeNs": "1797503009752612000",
+      "normalizedMatchesOfficial": true,
+      "cssMatchesOfficial": true
+    },
+    "recheck": {
+      "method": "GET /",
+      "serialRequests": 1,
+      "status200": 1,
+      "byteIdenticalToDist": 1,
+      "sha256": [
+        "243505dfb237b06eb2c6ea1b201e655f20587131da89eabe3d9a0fb604c45b8d"
+      ],
+      "stamps": [
+        "2026-12-17T10:32:56.929Z"
+      ],
+      "contentsAndMtimesUnchanged": true,
+      "counts": {
+        "build": 0,
+        "renderArticleList": 0,
+        "normalizePost": 0,
+        "escapeHtmlText": 0,
+        "generateStamp": 0,
+        "writeFileSync": 0,
+        "copyFileSync": 0
+      }
+    },
+    "onlyTimestampChanged": true
+  },
+  "regression": {
+    "allPassedPerTarget": 17,
+    "targets": [
+      "CSR dev",
+      "CSR preview",
+      "SSR",
+      "SSG"
+    ],
+    "inputs": [
+      "titleNull",
+      "missingBody",
+      "badRow",
+      "wrongTypes",
+      "blank",
+      "empty",
+      "notArray",
+      "nullList",
+      "allBad",
+      "mixed",
+      "literal",
+      "whitespace",
+      "missingTitle",
+      "long",
+      "allFieldsInvalid",
+      "ordinary",
+      "numeric"
+    ],
+    "casesMatchA9": true,
+    "layoutChecks": 108,
+    "layoutFailures": [],
+    "zoom": {
+      "CSR1": {
+        "width": 1280,
+        "dpr": 1,
+        "scroll": 1280,
+        "overflow": 0,
+        "count": 10,
+        "cols": 2,
+        "body": 16
+      },
+      "SSR1": {
+        "width": 1280,
+        "dpr": 1,
+        "scroll": 1280,
+        "overflow": 0,
+        "count": 10,
+        "cols": 2,
+        "body": 16
+      },
+      "SSG1": {
+        "width": 1280,
+        "dpr": 1,
+        "scroll": 1280,
+        "overflow": 0,
+        "count": 10,
+        "cols": 2,
+        "body": 16
+      },
+      "CSR2": {
+        "width": 640,
+        "dpr": 2,
+        "scroll": 640,
+        "overflow": 0,
+        "count": 10,
+        "cols": 1,
+        "body": 32
+      },
+      "SSR2": {
+        "width": 640,
+        "dpr": 2,
+        "scroll": 640,
+        "overflow": 0,
+        "count": 10,
+        "cols": 1,
+        "body": 32
+      },
+      "SSG2": {
+        "width": 640,
+        "dpr": 2,
+        "scroll": 640,
+        "overflow": 0,
+        "count": 10,
+        "cols": 1,
+        "body": 32
+      },
+      "CSR4": {
+        "width": 320,
+        "dpr": 4,
+        "scroll": 320,
+        "overflow": 0,
+        "count": 10,
+        "cols": 1,
+        "body": 64
+      },
+      "SSR4": {
+        "width": 320,
+        "dpr": 4,
+        "scroll": 320,
+        "overflow": 0,
+        "count": 10,
+        "cols": 1,
+        "body": 64
+      },
+      "SSG4": {
+        "width": 320,
+        "dpr": 4,
+        "scroll": 320,
+        "overflow": 0,
+        "count": 10,
+        "cols": 1,
+        "body": 64
+      }
+    },
+    "axeViolations": {
+      "CSR": [],
+      "SSR": [],
+      "SSG": []
+    }
+  }
+}
