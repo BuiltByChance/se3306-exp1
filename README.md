@@ -2,6 +2,22 @@
 
 ## 1. 实验环境与访问地址
 
+### 在线演示
+
+| 打开页面 | 部署方式 | 公网验证结果（2026-12-17，UTC） |
+| --- | --- | --- |
+| [CSR · 客户端渲染](https://builtbychance.github.io/se3306-exp1/csr/) | Vite 用 `--base=./` 构建，发布到 GitHub Pages 的 `csr/` 目录。 | 初始 HTML 的 `#app` 为空。浏览器执行脚本后显示 10 篇文章，禁用 JavaScript 后为 0 篇。 |
+| [SSR · 服务端渲染](https://se3306-exp1-d8gp1wa6p7629c6fa-1563865588.ap-shanghai.app.tcloudbase.com/ssr/) | 腾讯云 CloudBase 的 HTTP 网关将 `/ssr` 下的请求转给 HTTP 云函数，Express 按请求生成 HTML。 | 禁用 JavaScript 仍可阅读 10 篇文章。两次 HTML 响应中的时间从 `13:31:22.629Z` 变为 `13:31:27.086Z`。 |
+| [SSG · 静态站点生成](https://builtbychance.github.io/se3306-exp1/ssg/) | 运行 `node build-ssg.js`，把 `dist/` 的内容发布到 GitHub Pages 的 `ssg/` 目录。 | 初始 HTML 含 10 篇文章，禁用 JavaScript 仍可阅读。两次访问的构建时间均为 `12:51:38.912Z`。 |
+
+三个页面均可匿名访问，首页、样式表和 CSR 脚本均返回 HTTP 200。打开页面后按 `Ctrl+U` 搜索“晨光穿过玻璃窗”，可以在 SSR 和 SSG 的初始 HTML 中找到这句话，CSR 的正文则在脚本运行后出现。
+
+> 访问 SSR 请保留地址末尾的 `/`，以便浏览器正确加载 `./style.css`。CloudBase 默认域名首次访问时可能显示提示页，体验环境当前到期日为 2027 年 6 月 17 日。
+
+本次公网核对只检查资源和渲染结果。任务四的九次初测和三次 Performance 补测均在本机完成，分别保留原始读数。部署步骤、线上与本地的文件差异见 [A14 部署与验证记录](docs/ai/A14-deployment.md)。
+
+### 本地实验环境
+
 | 项目 | 本次实验环境 |
 | --- | --- |
 | 实验日期 | 2026 年 12 月 17 日（北京时间，UTC+8）。页面时间戳采用 UTC，末尾的 `Z` 表示零时区。 |
@@ -28,9 +44,9 @@ fnm use 26
 | SSR 首页 | `lab1-ssr/` | `node server.js` | [服务端渲染页](http://127.0.0.1:3000/) · `3000` |
 | SSG 构建与预览 | `lab1-ssg/` | `node build-ssg.js`<br>`npx.cmd --yes serve@14.2.8 dist -l tcp://127.0.0.1:8080 --no-clipboard` | [静态页](http://127.0.0.1:8080/) · `8080` |
 
-**代码仓库**　[在 GitHub 查看实验代码、报告与截图](https://github.com/BuiltByChance/se3306-exp1)。三个示例尚未部署到线上，上表中的地址只能在运行对应服务的本机访问。
+**代码仓库**　[实验代码、报告与截图](https://github.com/BuiltByChance/se3306-exp1)保存在 `main` 分支。[静态发布分支](https://github.com/BuiltByChance/se3306-exp1/tree/gh-pages)单独存放 CSR 和 SSG 的发布文件。
 
-**复现提示**　修改 `server.js` 后需重启 Node 进程。修改 `build-ssg.js` 后需重新构建。CSR 默认构建适用于站点根目录，若托管在子目录，进入 `lab1-csr/` 执行 `npx.cmd --yes pnpm@10.34.10 run build --base=./`，再发布生成的 `dist/`。
+**复现提示**　修改 `server.js` 后需重启 Node 进程。修改 `build-ssg.js` 后需重新构建。CSR 本地预览按站点根目录构建，主文档为 436 B。发布到子目录时，在 `lab1-csr/` 执行 `npx.cmd --yes pnpm@10.34.10 run build --base=./`。JS 和 CSS 路径都从 `/assets/` 变为 `./assets/`，线上主文档因此多了 2 B，共 438 B。
 
 [AI 使用与审查记录](./AI%20使用声明.md)
 

@@ -6,6 +6,8 @@
 
 我指定遮挡整行浏览器标签栏、保留地址栏和原件。Codex 用本地脚本遮挡标签栏及终端中的个人路径，逐像素核对其余区域，并检查 README 图片链接。[A13 脱敏记录](docs/ai/A13-screenshot-privacy.md)
 
+我选择用 GitHub Pages 发布 CSR 和 SSG，并在腾讯云控制台创建 SSR 云函数、配置 HTTP 网关、打开页面核对显示效果。Codex 构建并发布两个静态页面，准备 Express 部署包，指导云函数配置，复核公网响应并整理文档。线上验证单独记录，未计入任务四的本地测量。[A14 部署与验证记录](docs/ai/A14-deployment.md)
+
 | 审核项 | 我的判断与修改理由 | 实现与证据 |
 | --- | --- | --- |
 | CSR 文本显示 | 标题和正文应原样显示，避免把文字解析成标签。 | [main.js](lab1-csr/src/main.js) 用 DOM 节点写入文字。[A3 对照](docs/ai/A3-csr-dom.md) |
